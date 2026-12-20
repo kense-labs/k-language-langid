@@ -10,5 +10,9 @@ fn main() {
     let bad = language_langid::detect_language("", 1);
     assert(!bad.ok && bad.rc == 1);
     assert(language_langid::langid_diagnostic(bad.rc) == "empty input or invalid min_alpha threshold");
+
+    let oth = language_langid::detect_language("é", 1);
+    assert(oth.ok && oth.lang_code == 0 && oth.other_cnt == 2);
+    assert(language_langid::langid_diagnostic(0) == "ok");
     print("E2E OK");
 }
