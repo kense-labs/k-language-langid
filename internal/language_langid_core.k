@@ -1,4 +1,4 @@
-namespace core;
+namespace language_langid_core;
 
 import std;
 

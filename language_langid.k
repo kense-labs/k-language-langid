@@ -1,7 +1,7 @@
 namespace language_langid;
 
 import std;
-import .internal.core;
+import .internal.language_langid_core;
 
 struct LangResult {
     ok:        bool = false,
@@ -28,9 +28,9 @@ fn detect_language(text: const u8[:], min_alpha: i64) -> LangResult {
     while i < text.len {
         let b = text[i];
         if b < 128 {
-            if core::is_ascii_alpha(b) { lat += 1; } else { oth += 1; }
+            if language_langid_core::is_ascii_alpha(b) { lat += 1; } else { oth += 1; }
             i += 1;
-        } else if core::is_cjk_lead(b) && i + 2 < text.len {
+        } else if language_langid_core::is_cjk_lead(b) && i + 2 < text.len {
             cjk += 1;
             i += 3;
         } else {
