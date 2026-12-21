@@ -12,12 +12,12 @@ struct LangResult {
     other_cnt: i64  = 0,
 }
 
-fn langid_diagnostic(rc: i64) -> const u8[:] {
+inline fn langid_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "empty input or invalid min_alpha threshold";
 }
 
-fn detect_language(text: const u8[:], min_alpha: i64) -> LangResult {
+inline fn detect_language(text: const u8[:], min_alpha: i64) -> LangResult {
     if text.len == 0 || min_alpha < 1 {
         return LangResult { ok: false, rc: 1, .. };
     }
